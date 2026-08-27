@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>K_Steez — No Steez, No Respect — Period.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;500;600;700;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#0b0b0c;
+    --bone:#ede9df;
+    --zest:#d7ff3f;
+    --ash:#5a5a56;
+    --line: rgba(237,233,223,0.14);
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--ink);
+    color:var(--bone);
+    font-family:'Archivo', sans-serif;
+    overflow-x:hidden;
+  }
+  ::selection{ background:var(--zest); color:var(--ink); }
+
+  .display{
+    font-family:'Anton', sans-serif;
+    text-transform:uppercase;
+    letter-spacing:0.01em;
+  }
+
+  a{ color:inherit; text-decoration:none; }
+
+  /* NAV */
+  nav{
+    position:fixed; top:0; left:0; right:0; z-index:50;
+    display:flex; justify-content:space-between; align-items:center;
+    padding:22px 6vw;
+    mix-blend-mode:difference;
+  }
+  .logo-mark{
+    font-family:'Anton', sans-serif;
+    font-size:20px;
+    letter-spacing:0.04em;
+  }
+  .logo-mark span{ color:var(--zest); }
+  .nav-links{ display:flex; gap:28px; font-size:12px; letter-spacing:0.12em; text-transform:uppercase; }
+  .nav-links a{ opacity:0.75; transition:opacity 0.2s; }
+  .nav-links a:hover{ opacity:1; }
+  @media (max-width:640px){ .nav-links{ display:none; } }
+
+  /* HERO */
+  .hero{
+    min-height:100svh;
+    display:flex; flex-direction:column; justify-content:center;
+    padding:0 6vw;
+    position:relative;
+  }
+  .hero-eyebrow{
+    font-size:12px; letter-spacing:0.22em; text-transform:uppercase;
+    color:var(--ash); margin-bottom:20px; opacity:0;
+    animation:riseIn 0.7s 0.15s ease forwards;
+  }
+  .hero-eyebrow::before{
+    content:''; display:inline-block; width:7px; height:7px;
+    background:var(--zest); border-radius:50%; margin-right:10px;
+    vertical-align:middle; animation:pulse 1.8s infinite;
+  }
+  h1.display{
+    font-size:clamp(56px, 13vw, 168px);
+    line-height:0.86;
+    opacity:0;
+    animation:riseIn 0.8s 0.3s ease forwards;
+  }
+  h1.display .out{ -webkit-text-stroke:1.5px var(--bone); color:transparent; }
+  .hero-sub{
+    max-width:520px; margin-top:28px;
+    font-size:clamp(15px,2vw,18px); color:#b9b5aa; line-height:1.6;
+    opacity:0; animation:riseIn 0.8s 0.5s ease forwards;
+  }
+  .hero-cta{
+    margin-top:40px; display:flex; gap:16px; flex-wrap:wrap;
+    opacity:0; animation:riseIn 0.8s 0.65s ease forwards;
+  }
+  .btn{
+    padding:15px 30px; font-size:13px; letter-spacing:0.1em; text-transform:uppercase;
+    font-weight:700; border-radius:999px; transition:all 0.25s ease;
+    display:inline-flex; align-items:center; gap:8px;
+  }
+  .btn-solid{ background:var(--zest); color:var(--ink); }
+  .btn-solid:hover{ transform:translateY(-2px); box-shadow:0 10px 24px rgba(215,255,63,0.25); }
+  .btn-outline{ border:1px solid var(--line); color:var(--bone); }
+  .btn-outline:hover{ border-color:var(--bone); background:rgba(237,233,223,0.05); }
+
+  @keyframes riseIn{ from{opacity:0; transform:translateY(18px);} to{opacity:1; transform:translateY(0);} }
+  @keyframes pulse{ 0%,100%{opacity:1;} 50%{opacity:0.3;} }
+
+  /* MARQUEE */
+  .marquee-wrap{
+    border-top:1px solid var(--line); border-bottom:1px solid var(--line);
+    padding:16px 0; overflow:hidden; background:var(--ink);
+    transform:rotate(-1.2deg); margin:80px 0;
+  }
+  .marquee{ display:flex; white-space:nowrap; animation:scroll 22s linear infinite; width:max-content; }
+  .marquee span{
+    font-family:'Anton', sans-serif; font-size:clamp(24px,4vw,40px);
+    text-transform:uppercase; padding:0 28px; color:var(--bone);
+    display:flex; align-items:center; gap:28px;
+  }
+  .marquee span.accent{ color:var(--zest); }
+  .marquee span::after{ content:'✕'; margin-left:28px; font-size:0.5em; color:var(--ash); }
+  @keyframes scroll{ from{transform:translateX(0);} to{transform:translateX(-50%);} }
+
+  /* ABOUT */
+  section{ padding:60px 6vw; }
+  .about{
+    display:grid; grid-template-columns:1fr 1.3fr; gap:60px;
+    align-items:start; padding-top:20px; padding-bottom:100px;
+  }
+  @media (max-width:800px){ .about{ grid-template-columns:1fr; } }
+  .section-tag{ font-size:12px; letter-spacing:0.2em; text-transform:uppercase; color:var(--ash); margin-bottom:18px; }
+  .about h2.display{ font-size:clamp(32px,4.5vw,52px); line-height:1.05; }
+  .about-copy p{ font-size:17px; line-height:1.75; color:#c9c5ba; margin-bottom:18px; max-width:60ch; }
+  .about-copy strong{ color:var(--bone); }
+
+  .stat-row{ display:flex; gap:48px; margin-top:36px; flex-wrap:wrap; }
+  .stat .num{ font-family:'Anton', sans-serif; font-size:34px; color:var(--zest); }
+  .stat .lab{ font-size:12px; letter-spacing:0.1em; text-transform:uppercase; color:var(--ash); margin-top:4px; }
+
+  /* SHIP STRIP */
+  .ship{
+    display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:20px;
+    border-top:1px solid var(--line); padding:36px 6vw;
+  }
+  .ship-item{ display:flex; align-items:center; gap:12px; font-size:13px; letter-spacing:0.08em; text-transform:uppercase; color:#b9b5aa; }
+  .ship-item .dot{ width:6px; height:6px; background:var(--zest); border-radius:50%; }
+
+  /* LINKS / CONTACT */
+  .connect{ padding-top:100px; padding-bottom:100px; }
+  .connect h2.display{ font-size:clamp(40px,7vw,88px); line-height:0.95; margin-bottom:50px; }
+  .link-list{ border-top:1px solid var(--line); }
+  .link-row{
+    display:flex; justify-content:space-between; align-items:center;
+    padding:26px 4px; border-bottom:1px solid var(--line);
+    transition:padding-left 0.25s ease, color 0.25s ease;
+  }
+  .link-row:hover{ padding-left:16px; color:var(--zest); }
+  .link-row .lname{ font-size:clamp(20px,3vw,30px); font-weight:700; }
+  .link-row .larrow{ font-size:22px; transition:transform 0.25s ease; }
+  .link-row:hover .larrow{ transform:translate(4px,-4px); }
+
+  footer{
+    padding:36px 6vw; display:flex; justify-content:space-between; align-items:center;
+    border-top:1px solid var(--line); font-size:12px; color:var(--ash); flex-wrap:wrap; gap:12px;
+  }
+  footer .logo-mark{ font-size:14px; }
+
+  @media (prefers-reduced-motion: reduce){
+    .marquee{ animation:none; }
+    h1.display, .hero-eyebrow, .hero-sub, .hero-cta{ animation:none; opacity:1; }
+    .hero-eyebrow::before{ animation:none; }
+  }
+
+  a:focus-visible, button:focus-visible{ outline:2px solid var(--zest); outline-offset:3px; }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo-mark">K_<span>STEEZ</span></div>
+  <div class="nav-links">
+    <a href="#about">About</a>
+    <a href="#connect">Shop</a>
+    <a href="#connect">Contact</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="hero-eyebrow">Streetwear · Shipped Worldwide</div>
+  <h1 class="display">NO STEEZ, NO<br><span class="out">RESPECT — PERIOD.</span></h1>
+  <p class="hero-sub">K_Steez is a streetwear label built on one rule: if it doesn't have steez, it doesn't leave the building. Designed in the studio, worn on the street, shipped anywhere.</p>
+  <div class="hero-cta">
+    <a href="#connect" class="btn btn-solid">Shop the drop →</a>
+    <a href="#about" class="btn btn-outline">Our story</a>
+  </div>
+</header>
+
+<div class="marquee-wrap" aria-hidden="true">
+  <div class="marquee">
+    <span>No Steez, No Respect — Period.</span>
+    <span class="accent">K_Steez</span>
+    <span>Worldwide Shipping</span>
+    <span class="accent">No Steez, No Respect — Period.</span>
+    <span>K_Steez</span>
+    <span class="accent">Worldwide Shipping</span>
+    <span>No Steez, No Respect — Period.</span>
+    <span class="accent">K_Steez</span>
+    <span>Worldwide Shipping</span>
+  </div>
+</div>
+
+<section class="about" id="about">
+  <div>
+    <div class="section-tag">The Brand</div>
+    <h2 class="display">Style is a<br>standard, not<br>an accessory.</h2>
+  </div>
+  <div class="about-copy">
+    <p>K_Steez started with a simple belief: <strong>steez isn't optional.</strong> It's the difference between wearing clothes and wearing a statement. Every piece is built to carry that difference — clean cuts, deliberate details, nothing thrown in just to fill a rack.</p>
+    <p>We're a small label with a global reach. Wherever you are, if you've got the steez, we've got the fit to match.</p>
+    <div class="stat-row">
+      <div class="stat"><div class="num">100%</div><div class="lab">Worldwide Shipping</div></div>
+      <div class="stat"><div class="num">2026</div><div class="lab">Est. Studio</div></div>
+      <div class="stat"><div class="num">No.1</div><div class="lab">Rule: Steez First</div></div>
+    </div>
+  </div>
+</section>
+
+<div class="ship">
+  <div class="ship-item"><span class="dot"></span>Ships worldwide</div>
+  <div class="ship-item"><span class="dot"></span>Small-batch drops</div>
+  <div class="ship-item"><span class="dot"></span>Built different</div>
+</div>
+
+<section class="connect" id="connect">
+  <div class="section-tag">Get Connected</div>
+  <h2 class="display">Let's Link.</h2>
+  <div class="link-list">
+    <a class="link-row" href="https://www.tiktok.com/@themuslimguy0001?is_from_webapp=1&sender_device=pc" target="_blank" rel="noopener">
+      <span class="lname">TikTok</span>
+      <span class="larrow">↗</span>
+    </a>
+    <a class="link-row" href="mailto:ksteez463@gmail.com">
+      <span class="lname">Email Us</span>
+      <span class="larrow">↗</span>
+    </a>
+    <a class="link-row" href="tel:+2348116146234">
+      <span class="lname">Call / WhatsApp</span>
+      <span class="larrow">↗</span>
+    </a>
+  </div>
+
+  <div style="margin-top:48px; display:flex; flex-wrap:wrap; gap:32px; font-size:14px; color:#b9b5aa;">
+    <div>
+      <div class="section-tag" style="margin-bottom:8px;">Email</div>
+      <a href="mailto:ksteez463@gmail.com" style="color:var(--bone);">ksteez463@gmail.com</a>
+    </div>
+    <div>
+      <div class="section-tag" style="margin-bottom:8px;">Phone / WhatsApp</div>
+      <div><a href="tel:+2348116146234" style="color:var(--bone);">0811 614 6234</a></div>
+      <div><a href="tel:+2349169777990" style="color:var(--bone);">0916 977 7990</a></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="logo-mark">K_<span style="color:var(--zest)">STEEZ</span></div>
+  <div>© 2026 K_Steez. No Steez, No Respect — Period.</div>
+</footer>
+
+</body>
+</html>
